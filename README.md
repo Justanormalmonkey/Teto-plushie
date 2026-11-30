@@ -1,4 +1,4 @@
-This is a side project I randomly decided to make while bored at school.
+First and Foremost, this “read me” is pretty lame and adds nothing to the game, if you want the true experience just play the game yourself and figure it out on your own. anyways, this is a side project I randomly decided to make while bored at school.
 I have zero experience with coding but turns out it’s easy, all you need is an AI subscription and a few ideas.
 I hope the website reaches the right audience, I love Kasane Teto just as much as the next person.
 regarding this game, it’s just a clicker, I’m sure most people know how to operate clicker games.
