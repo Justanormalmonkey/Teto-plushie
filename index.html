@@ -170,29 +170,39 @@
       to { transform: rotate(360deg); }
     }
 
+    /* Stage Row - leveled along the bottom */
     .stage-row {
       position: relative;
       z-index: 5;
       display: flex;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
-      gap: min(4vw, 24px);
+      gap: min(3vw, 20px);
       width: 100%;
-      padding: 0 12px;
+      padding: 0 10px;
+    }
+
+    .stage-row.is-dual {
+      gap: min(2.5vw, 16px);
+      padding: 0 8px;
     }
 
     .char-button {
       background: transparent;
       border: none;
-      padding: 10px;
+      padding: 8px;
       margin: 0;
       cursor: pointer;
       outline: none;
       touch-action: manipulation;
       display: none;
-      align-items: center;
+      align-items: flex-end;
       justify-content: center;
       transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .stage-row.is-dual .char-button {
+      padding: 4px;
     }
 
     .char-button.is-visible {
@@ -216,20 +226,16 @@
       transform: scale(0.92);
     }
 
+    /* Uniform character height & leveling (Solo mode) */
     .char-img {
       display: none;
-      max-width: min(58vw, 240px);
-      max-height: 55vh;
+      height: min(54vw, 235px);
+      max-height: 54vh;
+      max-width: 78vw;
       width: auto;
-      height: auto;
       object-fit: contain;
       pointer-events: none;
       -webkit-user-drag: none;
-    }
-
-    .stage-row.is-dual .char-img {
-      max-width: min(41vw, 195px);
-      max-height: 46vh;
     }
 
     .char-img.is-active {
@@ -238,6 +244,76 @@
 
     .char-img.is-mirrored {
       transform: scaleX(-1);
+    }
+
+    /* Fine-tuned character proportions (Solo mode) */
+    #imgBaguetteTeto {
+      height: min(57vw, 248px);
+      max-width: 82vw;
+    }
+
+    #imgFatTeto,
+    #imgFatTetoRight {
+      height: min(60vw, 260px);
+    }
+
+    #imgPearto {
+      height: min(68vw, 295px);
+      max-height: 60vh;
+      transform: translateY(7%);
+    }
+
+    #imgPoteto {
+      height: min(52vw, 225px);
+    }
+
+    #imgMiku {
+      height: min(56vw, 245px);
+      max-width: 84vw;
+      transform: translateY(2%);
+    }
+
+    #imgPearku {
+      height: min(51vw, 220px);
+    }
+
+    /* Dual mode (Teto + Miku side-by-side, matched height & level) */
+    .stage-row.is-dual .char-img {
+      height: min(38vw, 175px);
+      max-height: 44vh;
+      max-width: 43vw;
+    }
+
+    .stage-row.is-dual #imgBaguetteTeto {
+      height: min(40vw, 185px);
+      max-width: 45vw;
+    }
+
+    .stage-row.is-dual #imgFatTeto,
+    .stage-row.is-dual #imgFatTetoRight {
+      height: min(42vw, 195px);
+    }
+
+    .stage-row.is-dual #imgPearto {
+      height: min(49vw, 225px);
+      max-height: 50vh;
+      max-width: 45vw;
+      transform: translateY(7%);
+    }
+
+    .stage-row.is-dual #imgPoteto {
+      height: min(37vw, 170px);
+    }
+
+    .stage-row.is-dual #imgMiku {
+      height: min(39vw, 180px);
+      max-width: 47vw;
+      transform: translateY(2%);
+    }
+
+    .stage-row.is-dual #imgPearku {
+      height: min(37vw, 170px);
+      max-width: 42vw;
     }
 
     .baguette-particle {
