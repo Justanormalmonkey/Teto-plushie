@@ -26,11 +26,6 @@
       font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
     }
 
-    input {
-      user-select: text;
-      -webkit-user-select: text;
-    }
-
     .top-bar {
       position: fixed;
       top: calc(14px + env(safe-area-inset-top));
@@ -136,19 +131,25 @@
       display: inline-flex;
     }
 
+    .steel-ball-btn.is-disabled {
+      opacity: 0.22;
+      filter: grayscale(100%);
+      cursor: not-allowed;
+    }
+
     .steel-ball-btn.is-active {
       opacity: 1;
       filter: drop-shadow(0 0 8px rgba(102, 224, 52, 0.7));
     }
 
     @media (hover: hover) {
-      .steel-ball-btn:hover {
+      .steel-ball-btn:not(.is-disabled):hover {
         transform: scale(1.06);
       }
     }
 
-    .steel-ball-btn.is-pressed,
-    .steel-ball-btn:active {
+    .steel-ball-btn:not(.is-disabled).is-pressed,
+    .steel-ball-btn:not(.is-disabled):active {
       transform: scale(0.88);
     }
 
@@ -169,40 +170,53 @@
       to { transform: rotate(360deg); }
     }
 
-    .teto-button {
+    .stage-row {
       position: relative;
       z-index: 5;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: min(4vw, 24px);
+      width: 100%;
+      padding: 0 12px;
+    }
+
+    .char-button {
       background: transparent;
       border: none;
-      padding: 12px;
+      padding: 10px;
       margin: 0;
       cursor: pointer;
       outline: none;
       touch-action: manipulation;
-      display: inline-flex;
+      display: none;
       align-items: center;
       justify-content: center;
       transition: transform 0.14s cubic-bezier(0.22, 1, 0.36, 1);
     }
 
-    .teto-button:focus-visible {
+    .char-button.is-visible {
+      display: inline-flex;
+    }
+
+    .char-button:focus-visible {
       outline: 3px solid #e64966;
       outline-offset: 6px;
       border-radius: 20px;
     }
 
     @media (hover: hover) {
-      .teto-button:hover {
+      .char-button:hover {
         transform: scale(1.03);
       }
     }
 
-    .teto-button.is-pressed,
-    .teto-button:active {
+    .char-button.is-pressed,
+    .char-button:active {
       transform: scale(0.92);
     }
 
-    .teto-img {
+    .char-img {
       display: none;
       max-width: min(58vw, 240px);
       max-height: 55vh;
@@ -213,11 +227,16 @@
       -webkit-user-drag: none;
     }
 
-    .teto-img.is-active {
+    .stage-row.is-dual .char-img {
+      max-width: min(41vw, 195px);
+      max-height: 46vh;
+    }
+
+    .char-img.is-active {
       display: block;
     }
 
-    .teto-img.is-mirrored {
+    .char-img.is-mirrored {
       transform: scaleX(-1);
     }
 
@@ -235,7 +254,7 @@
 
     .unlock-toast {
       position: fixed;
-      bottom: calc(52px + env(safe-area-inset-bottom));
+      bottom: calc(40px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%) translateY(10px);
       background: #1c1c1e;
@@ -257,30 +276,9 @@
       transform: translateX(-50%) translateY(0);
     }
 
-    .codes-open-btn {
-      position: fixed;
-      bottom: calc(12px + env(safe-area-inset-bottom));
-      left: max(12px, env(safe-area-inset-left));
-      background: #f2f2f5;
-      color: #1c1c1e;
-      border: 1px solid #e2e2e7;
-      border-radius: 999px;
-      padding: 7px 13px;
-      font-size: 13px;
-      font-weight: 600;
-      cursor: pointer;
-      touch-action: manipulation;
-      z-index: 20;
-      transition: transform 0.12s ease;
-    }
-
-    .codes-open-btn:active {
-      transform: scale(0.94);
-    }
-
     .version-label {
       position: fixed;
-      bottom: calc(14px + env(safe-area-inset-bottom));
+      bottom: calc(12px + env(safe-area-inset-bottom));
       left: 50%;
       transform: translateX(-50%);
       font-size: 12px;
@@ -423,6 +421,11 @@
       color: #0e9e96;
     }
 
+    .mult-badge.is-gold {
+      background: #fff4d6;
+      color: #a67100;
+    }
+
     .item-desc {
       font-size: 12px;
       color: #5c5c64;
@@ -439,6 +442,10 @@
 
     .item-meta.is-miku {
       color: #0e9e96;
+    }
+
+    .item-meta.is-gold {
+      color: #a67100;
     }
 
     .item-row.is-locked .item-meta {
@@ -488,56 +495,6 @@
       object-fit: contain;
       display: inline-block;
     }
-
-    .code-form {
-      display: flex;
-      flex-direction: column;
-      gap: 10px;
-    }
-
-    .code-input {
-      width: 100%;
-      font-size: 16px;
-      padding: 12px 14px;
-      border-radius: 14px;
-      border: 1px solid #d8d8df;
-      background: #f8f8fa;
-      color: #1c1c1e;
-      outline: none;
-    }
-
-    .code-input:focus {
-      border-color: #1c1c1e;
-      background: #ffffff;
-    }
-
-    .code-submit-btn {
-      width: 100%;
-      padding: 12px;
-      border-radius: 14px;
-      border: none;
-      background: #1c1c1e;
-      color: #ffffff;
-      font-size: 15px;
-      font-weight: 700;
-      cursor: pointer;
-      touch-action: manipulation;
-    }
-
-    .code-feedback {
-      font-size: 13px;
-      font-weight: 600;
-      min-height: 18px;
-      text-align: center;
-    }
-
-    .code-feedback.is-error {
-      color: #d63354;
-    }
-
-    .code-feedback.is-success {
-      color: #0e9e96;
-    }
   </style>
 </head>
 <body>
@@ -559,26 +516,31 @@
     </button>
   </div>
 
-  <!-- Center Plushie -->
-  <button id="tetoBtn" class="teto-button" type="button" aria-label="Press plushie">
-    <img id="imgFront" src="teto-front.png.PNG" alt="Teto Front" class="teto-img is-active" draggable="false" />
-    <img id="imgBaguetteTeto" src="baguette-teto.JPG" alt="Baguette Teto Front" class="teto-img" draggable="false" />
-    <img id="imgLeft" src="teto-left.png.JPG" alt="Teto Left" class="teto-img" draggable="false" />
-    <img id="imgFatTeto" src="fat-teto.PNG" alt="Fat Teto Left" class="teto-img" draggable="false" />
-    <img id="imgBack" src="teto-back.png.png" alt="Teto Back" class="teto-img" draggable="false" />
-    <img id="imgRight" src="teto-left.png.JPG" alt="Teto Right" class="teto-img is-mirrored" draggable="false" />
-    <img id="imgFatTetoRight" src="fat-teto.PNG" alt="Fat Teto Right" class="teto-img is-mirrored" draggable="false" />
-    <img id="imgPearto" src="pearto.png" alt="Pearto" class="teto-img" draggable="false" />
-    <img id="imgPoteto" src="poteto.jpg" alt="Poteto" class="teto-img" draggable="false" />
-    <img id="imgMiku" src="miku.PNG" alt="Hatsune Miku" class="teto-img" draggable="false" />
-  </button>
+  <!-- Center Stage -->
+  <div id="stageRow" class="stage-row">
+    <button id="tetoBtn" class="char-button is-visible" type="button" aria-label="Press Kasane Teto">
+      <img id="imgFront" src="teto-front.png.PNG" alt="Teto Front" class="char-img is-active" draggable="false" />
+      <img id="imgBaguetteTeto" src="baguette-teto.JPG" alt="Baguette Teto Front" class="char-img" draggable="false" />
+      <img id="imgLeft" src="teto-left.png.JPG" alt="Teto Left" class="char-img" draggable="false" />
+      <img id="imgFatTeto" src="fat-teto.PNG" alt="Fat Teto Left" class="char-img" draggable="false" />
+      <img id="imgBack" src="teto-back.jpg" alt="Teto Back" class="char-img" draggable="false" />
+      <img id="imgRight" src="teto-left.png.JPG" alt="Teto Right" class="char-img is-mirrored" draggable="false" />
+      <img id="imgFatTetoRight" src="fat-teto.PNG" alt="Fat Teto Right" class="char-img is-mirrored" draggable="false" />
+      <img id="imgPearto" src="pearto.png" alt="Pearto" class="char-img" draggable="false" />
+      <img id="imgPoteto" src="poteto.jpg" alt="Poteto" class="char-img" draggable="false" />
+    </button>
+
+    <button id="mikuBtn" class="char-button" type="button" aria-label="Press Hatsune Miku">
+      <img id="imgMiku" src="miku.PNG" alt="Hatsune Miku" class="char-img is-active" draggable="false" />
+      <img id="imgPearku" src="pearku.jpg" alt="Pearku" class="char-img" draggable="false" />
+    </button>
+  </div>
 
   <!-- Unlock Notification -->
   <div id="unlockToast" class="unlock-toast" role="status" aria-live="polite"></div>
 
-  <!-- Bottom Controls -->
-  <button id="codesOpenBtn" class="codes-open-btn" type="button">Codes</button>
-  <div class="version-label">version 5.0</div>
+  <!-- Version Label -->
+  <div class="version-label">version 6.0</div>
 
   <!-- Shop Modal -->
   <div id="shopOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Item Shop">
@@ -620,6 +582,32 @@
           </div>
           <button id="buyBallBtn" class="action-btn" type="button"></button>
         </div>
+
+        <div id="goldenRow" class="item-row">
+          <img src="golden-rotation.PNG" alt="Golden Rotation" class="item-img" draggable="false" />
+          <div class="item-info">
+            <div class="item-name-row">
+              <h3 class="item-name">Golden Rotation</h3>
+              <span class="mult-badge is-gold">4×</span>
+            </div>
+            <p class="item-desc">Master the infinite spiral of the Golden Rectangle. Upgrades your Spin boost from 2× to an unstoppable 4×.</p>
+            <div id="goldenMeta" class="item-meta is-gold">Replaces Steel Ball 2× with 4×</div>
+          </div>
+          <button id="buyGoldenBtn" class="action-btn" type="button"></button>
+        </div>
+
+        <div class="item-row">
+          <img src="miku.PNG" alt="Hatsune Miku" class="item-img" draggable="false" />
+          <div class="item-info">
+            <div class="item-name-row">
+              <h3 class="item-name">Hatsune Miku</h3>
+              <span class="mult-badge is-miku">6×</span>
+            </div>
+            <p class="item-desc">A legendary virtual idol joins the stage beside Teto with her own button and voice!</p>
+            <div class="item-meta is-miku">Permanent 6× Multiplier</div>
+          </div>
+          <button id="buyMikuBtn" class="action-btn" type="button"></button>
+        </div>
       </div>
     </div>
   </div>
@@ -638,31 +626,17 @@
     </div>
   </div>
 
-  <!-- Code Redeemer Modal -->
-  <div id="codesOverlay" class="modal-overlay" role="dialog" aria-modal="true" aria-label="Code Redeemer">
-    <div class="modal-card">
-      <div class="modal-header">
-        <div class="modal-title-wrap">
-          <h2 class="modal-title">Code Redeemer</h2>
-          <div class="modal-subtitle">Enter a secret code to unlock rewards</div>
-        </div>
-        <button id="codesCloseBtn" class="modal-close-btn" type="button" aria-label="Close codes">✕</button>
-      </div>
-      <form id="codeForm" class="code-form">
-        <input id="codeInput" class="code-input" type="text" placeholder="Enter code..." autocomplete="off" autocorrect="off" spellcheck="false" />
-        <button class="code-submit-btn" type="submit">Redeem</button>
-        <div id="codeFeedback" class="code-feedback"></div>
-      </form>
-    </div>
-  </div>
-
   <script>
+    const SAVE_KEY_V6 = 'tetoClickerSave_v6';
     const SAVE_KEY_V4 = 'tetoClickerSave_v4';
     const SAVE_KEY_V3 = 'tetoClickerSave_v3';
     const BAGUETTE_IMG = 'baguette.png';
 
+    const stageRow = document.getElementById('stageRow');
     const tetoBtn = document.getElementById('tetoBtn');
-    const allPoseImgs = Array.from(document.querySelectorAll('.teto-img'));
+    const mikuBtn = document.getElementById('mikuBtn');
+
+    const tetoPoseImgs = Array.from(tetoBtn.querySelectorAll('.char-img'));
     const imgFront = document.getElementById('imgFront');
     const imgBaguetteTeto = document.getElementById('imgBaguetteTeto');
     const imgLeft = document.getElementById('imgLeft');
@@ -672,7 +646,9 @@
     const imgFatTetoRight = document.getElementById('imgFatTetoRight');
     const imgPearto = document.getElementById('imgPearto');
     const imgPoteto = document.getElementById('imgPoteto');
+
     const imgMiku = document.getElementById('imgMiku');
+    const imgPearku = document.getElementById('imgPearku');
 
     const steelBallBtn = document.getElementById('steelBallBtn');
     const baguetteCountEl = document.getElementById('baguetteCount');
@@ -685,6 +661,10 @@
     const baguettePowerMeta = document.getElementById('baguettePowerMeta');
     const buyUpgradeBtn = document.getElementById('buyUpgradeBtn');
     const buyBallBtn = document.getElementById('buyBallBtn');
+    const goldenRow = document.getElementById('goldenRow');
+    const goldenMeta = document.getElementById('goldenMeta');
+    const buyGoldenBtn = document.getElementById('buyGoldenBtn');
+    const buyMikuBtn = document.getElementById('buyMikuBtn');
 
     const skinsOpenBtn = document.getElementById('skinsOpenBtn');
     const skinsOverlay = document.getElementById('skinsOverlay');
@@ -692,23 +672,22 @@
     const skinsMultiplierInfo = document.getElementById('skinsMultiplierInfo');
     const skinsList = document.getElementById('skinsList');
 
-    const codesOpenBtn = document.getElementById('codesOpenBtn');
-    const codesOverlay = document.getElementById('codesOverlay');
-    const codesCloseBtn = document.getElementById('codesCloseBtn');
-    const codeForm = document.getElementById('codeForm');
-    const codeInput = document.getElementById('codeInput');
-    const codeFeedback = document.getElementById('codeFeedback');
-
     let baguettes = 0;
     let baguetteUpgrades = 0;
     let hasBall = false;
+    let hasGoldenRotation = false;
     let spinActive = false;
     let currentPose = 0;
 
+    let tetoOnScreen = true;
+    let mikuOnScreen = false;
     let mainSkin = 'teto';
     let fatTetoEquipped = false;
+    let pearkuEquipped = false;
+
     let baguetteTetoSideClicks = 0;
     let fatTetoSpinMs = 0;
+    let peartoWithMikuClicks = 0;
 
     let unlocked = {
       teto: true,
@@ -716,44 +695,81 @@
       fatTeto: false,
       poteto: false,
       pearto: false,
-      miku: false
+      miku: false,
+      pearku: false
     };
 
     try {
-      const rawV4 = localStorage.getItem(SAVE_KEY_V4);
-      if (rawV4) {
-        const s = JSON.parse(rawV4);
+      const rawV6 = localStorage.getItem(SAVE_KEY_V6);
+      if (rawV6) {
+        const s = JSON.parse(rawV6);
         if (typeof s.baguettes === 'number') baguettes = s.baguettes;
         if (typeof s.baguetteUpgrades === 'number') baguetteUpgrades = s.baguetteUpgrades;
         if (typeof s.hasBall === 'boolean') hasBall = s.hasBall;
+        if (typeof s.hasGoldenRotation === 'boolean') hasGoldenRotation = s.hasGoldenRotation;
+        if (typeof s.tetoOnScreen === 'boolean') tetoOnScreen = s.tetoOnScreen;
+        if (typeof s.mikuOnScreen === 'boolean') mikuOnScreen = s.mikuOnScreen;
         if (typeof s.mainSkin === 'string') mainSkin = s.mainSkin;
         if (typeof s.fatTetoEquipped === 'boolean') fatTetoEquipped = s.fatTetoEquipped;
+        if (typeof s.pearkuEquipped === 'boolean') pearkuEquipped = s.pearkuEquipped;
         if (typeof s.baguetteTetoSideClicks === 'number') baguetteTetoSideClicks = s.baguetteTetoSideClicks;
         if (typeof s.fatTetoSpinMs === 'number') fatTetoSpinMs = s.fatTetoSpinMs;
+        if (typeof s.peartoWithMikuClicks === 'number') peartoWithMikuClicks = s.peartoWithMikuClicks;
         if (s.unlocked && typeof s.unlocked === 'object') {
           unlocked = { ...unlocked, ...s.unlocked, teto: true };
         }
       } else {
-        const rawV3 = localStorage.getItem(SAVE_KEY_V3);
-        if (rawV3) {
-          const s3 = JSON.parse(rawV3);
-          if (typeof s3.baguettes === 'number') baguettes = s3.baguettes;
-          if (typeof s3.baguetteUpgrades === 'number') baguetteUpgrades = s3.baguetteUpgrades;
-          if (typeof s3.hasBall === 'boolean') hasBall = s3.hasBall;
+        const rawV4 = localStorage.getItem(SAVE_KEY_V4);
+        if (rawV4) {
+          const s = JSON.parse(rawV4);
+          if (typeof s.baguettes === 'number') baguettes = s.baguettes;
+          if (typeof s.baguetteUpgrades === 'number') baguetteUpgrades = s.baguetteUpgrades;
+          if (typeof s.hasBall === 'boolean') hasBall = s.hasBall;
+          if (typeof s.fatTetoEquipped === 'boolean') fatTetoEquipped = s.fatTetoEquipped;
+          if (typeof s.baguetteTetoSideClicks === 'number') baguetteTetoSideClicks = s.baguetteTetoSideClicks;
+          if (typeof s.fatTetoSpinMs === 'number') fatTetoSpinMs = s.fatTetoSpinMs;
+          if (s.unlocked && typeof s.unlocked === 'object') {
+            unlocked = { ...unlocked, ...s.unlocked, teto: true };
+          }
+          if (s.mainSkin === 'miku' && unlocked.miku) {
+            mainSkin = 'teto';
+            tetoOnScreen = false;
+            mikuOnScreen = true;
+          } else if (typeof s.mainSkin === 'string') {
+            mainSkin = s.mainSkin;
+          }
+        } else {
+          const rawV3 = localStorage.getItem(SAVE_KEY_V3);
+          if (rawV3) {
+            const s3 = JSON.parse(rawV3);
+            if (typeof s3.baguettes === 'number') baguettes = s3.baguettes;
+            if (typeof s3.baguetteUpgrades === 'number') baguetteUpgrades = s3.baguetteUpgrades;
+            if (typeof s3.hasBall === 'boolean') hasBall = s3.hasBall;
+          }
         }
       }
     } catch (e) {}
 
+    if (!tetoOnScreen && (!mikuOnScreen || !unlocked.miku)) {
+      tetoOnScreen = true;
+      mikuOnScreen = false;
+    }
+
     function saveGame() {
       try {
-        localStorage.setItem(SAVE_KEY_V4, JSON.stringify({
+        localStorage.setItem(SAVE_KEY_V6, JSON.stringify({
           baguettes,
           baguetteUpgrades,
           hasBall,
+          hasGoldenRotation,
+          tetoOnScreen,
+          mikuOnScreen,
           mainSkin,
           fatTetoEquipped,
+          pearkuEquipped,
           baguetteTetoSideClicks,
           fatTetoSpinMs,
+          peartoWithMikuClicks,
           unlocked
         }));
       } catch (e) {}
@@ -787,6 +803,10 @@
         unlocked.pearto = true;
         newlyUnlocked.push('Pearto (5×)');
       }
+      if (!unlocked.pearku && peartoWithMikuClicks >= 401) {
+        unlocked.pearku = true;
+        newlyUnlocked.push('Pearku (7×)');
+      }
 
       if (newlyUnlocked.length > 0) {
         saveGame();
@@ -796,24 +816,33 @@
       }
     }
 
-    function canSpinSkin(skinId = mainSkin) {
+    function canTetoSpinSkin(skinId = mainSkin) {
       return skinId === 'teto' || skinId === 'baguette-teto';
     }
 
-    function getActiveCharacterMultiplier() {
-      if (mainSkin === 'miku' && unlocked.miku) {
-        return 10;
-      }
+    function canSpinRightNow() {
+      return (hasBall || hasGoldenRotation) && tetoOnScreen && canTetoSpinSkin();
+    }
+
+    function getSkinMultiplier() {
       let best = 1;
       if (unlocked.baguetteTeto) best = Math.max(best, 2);
       if (unlocked.fatTeto) best = Math.max(best, 3);
       if (unlocked.poteto) best = Math.max(best, 4);
       if (unlocked.pearto) best = Math.max(best, 5);
+      if (unlocked.miku) best = Math.max(best, 6);
+      if (unlocked.pearku) best = Math.max(best, 7);
       return best;
     }
 
+    function getSpinArtifactMultiplier() {
+      if (hasGoldenRotation) return 4;
+      if (hasBall) return 2;
+      return 1;
+    }
+
     function getTotalMultiplier() {
-      return getActiveCharacterMultiplier() * (hasBall ? 2 : 1);
+      return getSkinMultiplier() * getSpinArtifactMultiplier();
     }
 
     function getUpgradeCost() {
@@ -824,23 +853,20 @@
       return (1 + baguetteUpgrades) * getTotalMultiplier();
     }
 
-    function renderPose() {
-      allPoseImgs.forEach((img) => img.classList.remove('is-active'));
+    function renderStage() {
+      const showMiku = mikuOnScreen && unlocked.miku;
+      const showTeto = tetoOnScreen || !showMiku;
 
-      if (mainSkin === 'miku' && unlocked.miku) {
-        imgMiku.classList.add('is-active');
-        return;
-      }
+      tetoBtn.classList.toggle('is-visible', showTeto);
+      mikuBtn.classList.toggle('is-visible', showMiku);
+      stageRow.classList.toggle('is-dual', showTeto && showMiku);
+
+      tetoPoseImgs.forEach((img) => img.classList.remove('is-active'));
       if (mainSkin === 'pearto') {
         imgPearto.classList.add('is-active');
-        return;
-      }
-      if (mainSkin === 'poteto') {
+      } else if (mainSkin === 'poteto') {
         imgPoteto.classList.add('is-active');
-        return;
-      }
-
-      if (currentPose === 0) {
+      } else if (currentPose === 0) {
         if (mainSkin === 'baguette-teto') {
           imgBaguetteTeto.classList.add('is-active');
         } else {
@@ -861,15 +887,29 @@
           imgRight.classList.add('is-active');
         }
       }
+
+      imgMiku.classList.toggle('is-active', !(pearkuEquipped && unlocked.pearku));
+      imgPearku.classList.toggle('is-active', pearkuEquipped && unlocked.pearku);
+
+      const spinUnlocked = hasBall || hasGoldenRotation;
+      steelBallBtn.classList.toggle('is-unlocked', spinUnlocked);
+
+      const spinAllowed = canSpinRightNow();
+      steelBallBtn.classList.toggle('is-disabled', !spinAllowed);
+      if (!spinAllowed && spinActive) {
+        spinActive = false;
+      }
+      steelBallBtn.classList.toggle('is-active', spinActive && spinAllowed);
+      steelBallBtn.setAttribute('aria-pressed', String(spinActive && spinAllowed));
     }
 
     function renderSkinsUI() {
-      const charMult = getActiveCharacterMultiplier();
+      const charMult = getSkinMultiplier();
+      const spinMult = getSpinArtifactMultiplier();
       const totalMult = getTotalMultiplier();
-      const multLabel = (mainSkin === 'miku' && unlocked.miku) ? 'Miku' : 'Skin';
-      skinsMultiplierInfo.textContent = hasBall
-        ? `${multLabel}: ${charMult}× • Ball: 2× • Total: ${totalMult}×`
-        : `Active Multiplier: ${charMult}×`;
+      skinsMultiplierInfo.textContent = spinMult > 1
+        ? `Character: ${charMult}× • Spin: ${spinMult}× • Total: ${totalMult}×`
+        : `Universal Multiplier: ${charMult}×`;
 
       const skinDefs = [
         {
@@ -877,71 +917,72 @@
           name: 'Teto',
           mult: '1×',
           img: 'teto-front.png.PNG',
-          desc: 'Default Teto plushie. Can spin.',
+          desc: 'Default Teto plushie.',
           isUnlocked: true,
-          hint: 'Starter skin',
-          isAddon: false,
-          isMiku: false
+          hint: '',
+          kind: 'teto-main'
         },
         {
           id: 'baguette-teto',
           name: 'Baguette Teto',
           mult: '2×',
           img: 'baguette-teto.JPG',
-          desc: 'Teto holding a baguette. Can spin.',
+          desc: 'Teto holding a baguette.',
           isUnlocked: unlocked.baguetteTeto,
           hint: 'Hint: Keep upgrading your baguettes until she gets hungry...',
-          isAddon: false,
-          isMiku: false
+          kind: 'teto-main'
         },
         {
           id: 'fat-teto',
           name: 'Fat Teto',
           mult: '3×',
           img: 'fat-teto.PNG',
-          desc: 'Left/Right side skin for Teto or Baguette Teto. Can spin.',
+          desc: 'Side-profile skin for Teto or Baguette Teto.',
           isUnlocked: unlocked.fatTeto,
           hint: 'Hint: Baguette Teto hides a rounder side if you poke her sideways enough...',
-          isAddon: true,
-          isMiku: false
+          kind: 'teto-addon'
         },
         {
           id: 'poteto',
           name: 'Poteto',
           mult: '4×',
           img: 'poteto.jpg',
-          desc: 'Potato Teto. Cannot spin.',
+          desc: 'Potato Teto.',
           isUnlocked: unlocked.poteto,
           hint: 'Hint: Let a heavier side of Teto experience the Spin for a little while...',
-          isAddon: false,
-          isMiku: false
+          kind: 'teto-main'
         },
         {
           id: 'pearto',
           name: 'Pearto',
           mult: '5×',
           img: 'pearto.png',
-          desc: 'Pear Teto. Cannot spin.',
+          desc: 'Pear Teto.',
           isUnlocked: unlocked.pearto,
           hint: 'Hint: Only someone hoarding a massive fortune of baguettes is worthy...',
-          isAddon: false,
-          isMiku: false
-        }
-      ];
-
-      if (unlocked.miku) {
-        skinDefs.push({
+          kind: 'teto-main'
+        },
+        {
           id: 'miku',
           name: 'Hatsune Miku',
-          mult: '10×',
+          mult: '6×',
           img: 'miku.PNG',
-          desc: 'Secret code character! Cannot spin.',
-          isUnlocked: true,
-          hint: '',
-          isAddon: false,
-          isMiku: true
-        });
-      }
+          desc: 'Sits right beside Teto as her own button.',
+          isUnlocked: unlocked.miku,
+          hint: 'Unlock: Purchase Hatsune Miku in the Shop.',
+          kind: 'miku-main'
+        },
+        {
+          id: 'pearku',
+          name: 'Pearku',
+          mult: '7×',
+          img: 'pearku.jpg',
+          desc: 'Pear variation for Hatsune Miku.',
+          isUnlocked: unlocked.pearku,
+          hint: 'Hint: Let both vocaloids share the stage while Teto is fruit...',
+          kind: 'miku-addon'
+        }
+      ];
 
       skinsList.innerHTML = '';
 
@@ -949,21 +990,28 @@
         const row = document.createElement('div');
         row.className = skin.isUnlocked ? 'item-row' : 'item-row is-locked';
 
-        const metaText = skin.isUnlocked
-          ? (skin.isMiku
-              ? '10× only while equipped • Unlocked via code'
-              : (skin.isAddon ? 'Add-on for Teto & Baguette Teto • Unlocked' : 'Unlocked • Multiplier Active'))
-          : skin.hint;
+        const isMikuTheme = skin.kind === 'miku-main' || skin.kind === 'miku-addon';
+
+        let metaText = skin.hint;
+        if (skin.isUnlocked) {
+          if (skin.kind === 'teto-addon') {
+            metaText = 'Add-on for Teto & Baguette Teto • Unlocked';
+          } else if (skin.kind === 'miku-addon') {
+            metaText = 'Add-on for Hatsune Miku • Multiplier Active';
+          } else {
+            metaText = 'Unlocked • Multiplier Active';
+          }
+        }
 
         row.innerHTML = `
           <img src="${skin.img}" alt="${skin.name}" class="item-img" draggable="false" />
           <div class="item-info">
             <div class="item-name-row">
               <h3 class="item-name">${skin.name}</h3>
-              <span class="mult-badge${skin.isMiku ? ' is-miku' : ''}">${skin.mult}</span>
+              <span class="mult-badge${isMikuTheme ? ' is-miku' : ''}">${skin.mult}</span>
             </div>
             <p class="item-desc">${skin.desc}</p>
-            <div class="item-meta${skin.isMiku ? ' is-miku' : ''}">${metaText}</div>
+            <div class="item-meta${isMikuTheme ? ' is-miku' : ''}">${metaText}</div>
           </div>
         `;
 
@@ -974,8 +1022,9 @@
         if (!skin.isUnlocked) {
           btn.textContent = 'Locked';
           btn.disabled = true;
-        } else if (skin.isAddon) {
-          if (!canSpinSkin()) {
+        } else if (skin.kind === 'teto-addon') {
+          const canUseFat = tetoOnScreen && canTetoSpinSkin();
+          if (!canUseFat) {
             btn.textContent = fatTetoEquipped ? 'Unequip' : 'Teto Only';
             if (!fatTetoEquipped) btn.disabled = true;
           } else if (fatTetoEquipped) {
@@ -984,33 +1033,77 @@
           } else {
             btn.textContent = 'Equip';
           }
+
           btn.addEventListener('click', () => {
-            if (!unlocked.fatTeto) return;
-            if (!fatTetoEquipped && !canSpinSkin()) return;
+            if (!fatTetoEquipped && !canUseFat) return;
             fatTetoEquipped = !fatTetoEquipped;
             saveGame();
-            renderPose();
+            renderStage();
             updateUI();
           });
-        } else {
-          if (mainSkin === skin.id) {
-            btn.textContent = skin.id === 'teto' ? 'Equipped' : 'Unequip';
+        } else if (skin.kind === 'miku-main') {
+          if (mikuOnScreen) {
+            btn.textContent = 'Unequip';
             btn.classList.add('is-equipped');
-            if (skin.id === 'teto') btn.disabled = true;
           } else {
             btn.textContent = 'Equip';
           }
+
           btn.addEventListener('click', () => {
-            if (mainSkin === skin.id) {
-              mainSkin = 'teto';
+            if (mikuOnScreen) {
+              mikuOnScreen = false;
+              if (!tetoOnScreen) tetoOnScreen = true;
             } else {
-              mainSkin = skin.id;
-            }
-            if (!canSpinSkin()) {
-              currentPose = 0;
+              mikuOnScreen = true;
             }
             saveGame();
-            renderPose();
+            renderStage();
+            updateUI();
+          });
+        } else if (skin.kind === 'miku-addon') {
+          if (pearkuEquipped) {
+            btn.textContent = 'Unequip';
+            btn.classList.add('is-equipped');
+          } else {
+            btn.textContent = 'Equip';
+          }
+
+          btn.addEventListener('click', () => {
+            pearkuEquipped = !pearkuEquipped;
+            if (pearkuEquipped && unlocked.miku) {
+              mikuOnScreen = true;
+            }
+            saveGame();
+            renderStage();
+            updateUI();
+          });
+        } else {
+          const isEquippedHere = tetoOnScreen && mainSkin === skin.id;
+          if (isEquippedHere) {
+            if (mikuOnScreen && unlocked.miku) {
+              btn.textContent = 'Unequip';
+              btn.classList.add('is-equipped');
+            } else {
+              btn.textContent = 'Equipped';
+              btn.classList.add('is-equipped');
+              btn.disabled = true;
+            }
+          } else {
+            btn.textContent = 'Equip';
+          }
+
+          btn.addEventListener('click', () => {
+            if (tetoOnScreen && mainSkin === skin.id) {
+              if (mikuOnScreen && unlocked.miku) {
+                tetoOnScreen = false;
+              }
+            } else {
+              mainSkin = skin.id;
+              tetoOnScreen = true;
+              if (!canTetoSpinSkin()) currentPose = 0;
+            }
+            saveGame();
+            renderStage();
             updateUI();
           });
         }
@@ -1033,15 +1126,43 @@
       buyUpgradeBtn.disabled = baguettes < upgCost;
 
       if (hasBall) {
-        steelBallBtn.classList.add('is-unlocked');
         buyBallBtn.textContent = 'Owned';
         buyBallBtn.classList.add('is-owned');
         buyBallBtn.disabled = true;
       } else {
-        steelBallBtn.classList.remove('is-unlocked');
         buyBallBtn.innerHTML = `<img src="${BAGUETTE_IMG}" alt="" class="mini-baguette-icon" draggable="false" /> <span>1,000</span>`;
         buyBallBtn.classList.remove('is-owned');
         buyBallBtn.disabled = baguettes < 1000;
+      }
+
+      if (hasGoldenRotation) {
+        goldenRow.classList.remove('is-locked');
+        goldenMeta.textContent = '4× Spin Multiplier Active';
+        buyGoldenBtn.textContent = 'Owned';
+        buyGoldenBtn.classList.add('is-owned');
+        buyGoldenBtn.disabled = true;
+      } else if (!unlocked.pearto) {
+        goldenRow.classList.add('is-locked');
+        goldenMeta.textContent = 'Requires Pearto to unlock';
+        buyGoldenBtn.textContent = 'Locked';
+        buyGoldenBtn.classList.remove('is-owned');
+        buyGoldenBtn.disabled = true;
+      } else {
+        goldenRow.classList.remove('is-locked');
+        goldenMeta.textContent = 'Replaces Steel Ball 2× with 4×';
+        buyGoldenBtn.innerHTML = `<img src="${BAGUETTE_IMG}" alt="" class="mini-baguette-icon" draggable="false" /> <span>200,000</span>`;
+        buyGoldenBtn.classList.remove('is-owned');
+        buyGoldenBtn.disabled = baguettes < 200000;
+      }
+
+      if (unlocked.miku) {
+        buyMikuBtn.textContent = 'Owned';
+        buyMikuBtn.classList.add('is-owned');
+        buyMikuBtn.disabled = true;
+      } else {
+        buyMikuBtn.innerHTML = `<img src="${BAGUETTE_IMG}" alt="" class="mini-baguette-icon" draggable="false" /> <span>500,000</span>`;
+        buyMikuBtn.classList.remove('is-owned');
+        buyMikuBtn.disabled = baguettes < 500000;
       }
 
       if (skinsOverlay.classList.contains('is-open')) {
@@ -1050,17 +1171,11 @@
     }
 
     checkUnlocks(false);
-    renderPose();
+    renderStage();
     updateUI();
 
-    function closeAllModals() {
-      shopOverlay.classList.remove('is-open');
-      skinsOverlay.classList.remove('is-open');
-      codesOverlay.classList.remove('is-open');
-    }
-
     shopOpenBtn.addEventListener('click', () => {
-      closeAllModals();
+      skinsOverlay.classList.remove('is-open');
       updateUI();
       shopOverlay.classList.add('is-open');
     });
@@ -1074,7 +1189,7 @@
     });
 
     skinsOpenBtn.addEventListener('click', () => {
-      closeAllModals();
+      shopOverlay.classList.remove('is-open');
       renderSkinsUI();
       skinsOverlay.classList.add('is-open');
     });
@@ -1085,45 +1200,6 @@
 
     skinsOverlay.addEventListener('click', (e) => {
       if (e.target === skinsOverlay) skinsOverlay.classList.remove('is-open');
-    });
-
-    codesOpenBtn.addEventListener('click', () => {
-      closeAllModals();
-      codeFeedback.textContent = '';
-      codeFeedback.className = 'code-feedback';
-      codeInput.value = '';
-      codesOverlay.classList.add('is-open');
-    });
-
-    codesCloseBtn.addEventListener('click', () => {
-      codesOverlay.classList.remove('is-open');
-    });
-
-    codesOverlay.addEventListener('click', (e) => {
-      if (e.target === codesOverlay) codesOverlay.classList.remove('is-open');
-    });
-
-    codeForm.addEventListener('submit', (e) => {
-      e.preventDefault();
-      const entered = codeInput.value.trim().toLowerCase();
-
-      if (entered === 'hatsune miku') {
-        if (unlocked.miku) {
-          codeFeedback.textContent = 'You already redeemed Hatsune Miku!';
-          codeFeedback.className = 'code-feedback is-error';
-          return;
-        }
-        unlocked.miku = true;
-        saveGame();
-        updateUI();
-        codeFeedback.textContent = 'Unlocked Hatsune Miku! Equip her in Skins!';
-        codeFeedback.className = 'code-feedback is-success';
-        codeInput.value = '';
-        showUnlockToast('Unlocked: Hatsune Miku (10× when equipped)!');
-      } else {
-        codeFeedback.textContent = 'Invalid code!';
-        codeFeedback.className = 'code-feedback is-error';
-      }
     });
 
     buyUpgradeBtn.addEventListener('click', () => {
@@ -1141,16 +1217,37 @@
       baguettes -= 1000;
       hasBall = true;
       saveGame();
+      renderStage();
       updateUI();
+    });
+
+    buyGoldenBtn.addEventListener('click', () => {
+      if (hasGoldenRotation || !unlocked.pearto || baguettes < 200000) return;
+      baguettes -= 200000;
+      hasGoldenRotation = true;
+      saveGame();
+      renderStage();
+      updateUI();
+    });
+
+    buyMikuBtn.addEventListener('click', () => {
+      if (unlocked.miku || baguettes < 500000) return;
+      baguettes -= 500000;
+      unlocked.miku = true;
+      mikuOnScreen = true;
+      saveGame();
+      renderStage();
+      updateUI();
+      showUnlockToast('Unlocked: Hatsune Miku (6×)!');
     });
 
     function turnTeto() {
       currentPose = (currentPose + 1) % 4;
-      renderPose();
+      renderStage();
     }
 
     steelBallBtn.addEventListener('pointerdown', (e) => {
-      if (e.button && e.button !== 0) return;
+      if ((e.button && e.button !== 0) || !canSpinRightNow()) return;
       steelBallBtn.classList.add('is-pressed');
     });
 
@@ -1163,15 +1260,14 @@
     steelBallBtn.addEventListener('pointerleave', releaseBall);
 
     steelBallBtn.addEventListener('click', () => {
-      if (!hasBall) return;
+      if (!canSpinRightNow()) return;
       spinActive = !spinActive;
-      steelBallBtn.classList.toggle('is-active', spinActive);
-      steelBallBtn.setAttribute('aria-pressed', String(spinActive));
+      renderStage();
     });
 
     let saveTickCount = 0;
     setInterval(() => {
-      if (!document.hidden && hasBall && spinActive && fatTetoEquipped && canSpinSkin() && !unlocked.poteto) {
+      if (!document.hidden && spinActive && canSpinRightNow() && fatTetoEquipped && !unlocked.poteto) {
         fatTetoSpinMs += 250;
         saveTickCount += 1;
         if (fatTetoSpinMs >= 60000) {
@@ -1188,13 +1284,13 @@
     let lastFrameTime = 0;
     let animRunning = false;
 
-    function spawnBaguetteParticle() {
-      if (activeParticles.length > 35) {
+    function spawnBaguetteParticle(sourceBtn) {
+      if (activeParticles.length > 40) {
         const oldest = activeParticles.shift();
         oldest.el.remove();
       }
 
-      const rect = tetoBtn.getBoundingClientRect();
+      const rect = sourceBtn.getBoundingClientRect();
       const startX = rect.left + rect.width * (0.35 + Math.random() * 0.3) - 17;
       const startY = rect.top + rect.height * (0.3 + Math.random() * 0.25) - 17;
 
@@ -1256,7 +1352,6 @@
       }
     }
 
-    // Instant Stacking Web Audio (Teto + Mikudayo)
     const TETO_SOUND_URL = 'teto-sound.mp3.mp3';
     const MIKU_SOUND_URL = 'mikudayo.mp3.mp3';
 
@@ -1285,17 +1380,14 @@
     loadSoundBuffer(TETO_SOUND_URL, (decoded) => { tetoBuffer = decoded; });
     loadSoundBuffer(MIKU_SOUND_URL, (decoded) => { mikuBuffer = decoded; });
 
-    function playActiveSound() {
-      const isMiku = (mainSkin === 'miku' && unlocked.miku);
-      const buffer = isMiku ? mikuBuffer : tetoBuffer;
-      const fallback = isMiku ? fallbackMikuAudio : fallbackTetoAudio;
-
+    function playSound(buffer, fallback, rate = 1.0) {
       if (audioCtx && buffer) {
         if (audioCtx.state === 'suspended') {
           audioCtx.resume();
         }
         const source = audioCtx.createBufferSource();
         source.buffer = buffer;
+        source.playbackRate.value = rate;
         source.connect(audioCtx.destination);
         source.start(0);
         return;
@@ -1303,6 +1395,7 @@
 
       try {
         const clone = fallback.cloneNode();
+        clone.playbackRate = rate;
         clone.play().catch(() => {});
       } catch (e) {}
     }
@@ -1313,16 +1406,22 @@
         baguetteTetoSideClicks += 1;
       }
 
+      if (mainSkin === 'pearto' && mikuOnScreen && unlocked.miku && !unlocked.pearku) {
+        peartoWithMikuClicks += 1;
+      }
+
       baguettes += getPerClick();
       checkUnlocks(true);
       saveGame();
       updateUI();
 
-      if (hasBall && spinActive && canSpinSkin()) {
+      if (spinActive && canSpinRightNow()) {
         turnTeto();
       }
-      spawnBaguetteParticle();
-      playActiveSound();
+      spawnBaguetteParticle(tetoBtn);
+
+      const tetoRate = (fatTetoEquipped && canTetoSpinSkin()) ? 0.5 : 1.0;
+      playSound(tetoBuffer, fallbackTetoAudio, tetoRate);
     }
 
     tetoBtn.addEventListener('pointerdown', (e) => {
@@ -1331,18 +1430,16 @@
       handleTetoPress();
     });
 
-    function releaseButton() {
+    function releaseTeto() {
       tetoBtn.classList.remove('is-pressed');
     }
 
-    tetoBtn.addEventListener('pointerup', releaseButton);
-    tetoBtn.addEventListener('pointercancel', releaseButton);
-    tetoBtn.addEventListener('pointerleave', releaseButton);
+    tetoBtn.addEventListener('pointerup', releaseTeto);
+    tetoBtn.addEventListener('pointercancel', releaseTeto);
+    tetoBtn.addEventListener('pointerleave', releaseTeto);
 
     tetoBtn.addEventListener('click', () => {
-      if (audioCtx && audioCtx.state === 'suspended') {
-        audioCtx.resume();
-      }
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
     });
 
     tetoBtn.addEventListener('keydown', (e) => {
@@ -1354,9 +1451,46 @@
     });
 
     tetoBtn.addEventListener('keyup', (e) => {
-      if (e.key === 'Enter' || e.key === ' ') {
-        releaseButton();
+      if (e.key === 'Enter' || e.key === ' ') releaseTeto();
+    });
+
+    function handleMikuPress() {
+      baguettes += getPerClick();
+      checkUnlocks(true);
+      saveGame();
+      updateUI();
+      spawnBaguetteParticle(mikuBtn);
+      playSound(mikuBuffer, fallbackMikuAudio, 1.0);
+    }
+
+    mikuBtn.addEventListener('pointerdown', (e) => {
+      if (e.button && e.button !== 0) return;
+      mikuBtn.classList.add('is-pressed');
+      handleMikuPress();
+    });
+
+    function releaseMiku() {
+      mikuBtn.classList.remove('is-pressed');
+    }
+
+    mikuBtn.addEventListener('pointerup', releaseMiku);
+    mikuBtn.addEventListener('pointercancel', releaseMiku);
+    mikuBtn.addEventListener('pointerleave', releaseMiku);
+
+    mikuBtn.addEventListener('click', () => {
+      if (audioCtx && audioCtx.state === 'suspended') audioCtx.resume();
+    });
+
+    mikuBtn.addEventListener('keydown', (e) => {
+      if ((e.key === 'Enter' || e.key === ' ') && !e.repeat) {
+        e.preventDefault();
+        mikuBtn.classList.add('is-pressed');
+        handleMikuPress();
       }
+    });
+
+    mikuBtn.addEventListener('keyup', (e) => {
+      if (e.key === 'Enter' || e.key === ' ') releaseMiku();
     });
   </script>
 </body>
